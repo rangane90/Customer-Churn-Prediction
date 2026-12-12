@@ -1,75 +1,30 @@
-# Customer-Churn-Prediction
+# Customer Churn Prediction
 
-## Overview
-This project is focused on predicting customer churn in the telecom sector using machine learning techniques. The dataset used for this analysis is the **Telecom Churn Dataset**, which contains various customer attributes, service usage data, and churn labels.
+Can historical telecom account data help prioritize a retention review? This exploratory notebook compares three tree-based classifiers on a stratified holdout.
 
-## Objective
-The primary goal of this project is to develop a predictive model that can accurately identify customers at risk of churning. By leveraging different machine learning algorithms, we aim to provide insights that can help telecom companies implement targeted retention strategies.
+## What the notebook shows
 
-## Dataset
-- **Source:** Kaggle / Public dataset
-- **Features:** Customer demographics, service usage, billing information, contract details, etc.
-- **Target Variable:** Churn (Yes/No)
+| Model | Test accuracy | Churn precision | Churn recall | Churn F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Random Forest | 96.0% | 0.88 | 0.87 | 0.87 |
+| XGBoost | 95.3% | 0.83 | 0.88 | 0.85 |
+| Gradient Boosting | 94.4% | 0.90 | 0.72 | 0.80 |
 
-## Methodology
-The project follows a structured approach:
-1. **Data Exploration & Preprocessing**
-   - Handling missing values
-   - Feature selection & engineering
-   - Encoding categorical variables
-2. **Exploratory Data Analysis (EDA)**
-   - Distribution analysis
-   - Correlation heatmaps
-   - Feature importance
-3. **Model Selection & Training**
-   - Logistic Regression
-   - Decision Trees
-   - Random Forest
-   - Support Vector Machines (SVM)
-   - Gradient Boosting (XGBoost, LightGBM, etc.)
-4. **Model Evaluation**
-   - Accuracy, Precision, Recall, F1-score
-   - ROC Curve & AUC
-5. **Hyperparameter Tuning**
-   - Grid Search & Randomized Search
-6. **Deployment (Optional)**
-   - Saving the model
-   - API integration
+These are the saved results in the [notebook](customer_churn_prediction.ipynb), not a new experiment. The test set contains 570 rows, of which 89 churned. A majority-class prediction would be 84.4% accurate and miss every churn. Random Forest had the highest churn F1 in this run; XGBoost had slightly higher recall.
 
-## Technologies Used
-- **Programming Language:** Python
-- **Libraries & Tools:** Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn, TensorFlow/Keras (if deep learning is applied)
-- **IDE:** Jupyter Notebook
+The notebook applies SMOTE to training data for the Random Forest and XGBoost classification comparison, while Gradient Boosting uses the original training set. A stricter follow-up would compare the same preprocessing and tuning protocol for every model, then evaluate on an independent or later-period holdout. The published results do not establish production performance.
 
-## Results & Findings
-- Identified key factors contributing to churn
-- Achieved high prediction accuracy using optimized models
-- Provided business insights for reducing churn rates
+## Open or run
 
-## How to Use
-1. Clone the repository:
-   ```sh
-   git clone https://github.com/your-username/customer-churn-prediction.git
-   ```
-2. Install dependencies:
-   ```sh
-   pip install -r requirements.txt
-   ```
-3. Run the Jupyter Notebook:
-   ```sh
-   jupyter notebook customer_churn_prediction.ipynb
-   ```
+Open the [saved notebook](customer_churn_prediction.ipynb) to inspect code and charts without installing anything. For an interactive run:
 
-## Future Improvements
-- Implement deep learning models for better accuracy
-- Deploy model as a web service
-- Perform real-time churn prediction using streaming data
+```bash
+git clone https://github.com/rangane90/Customer-Churn-Prediction.git
+cd Customer-Churn-Prediction
+python -m pip install pandas matplotlib seaborn scikit-learn imbalanced-learn xgboost notebook
+python -m notebook customer_churn_prediction.ipynb
+```
 
-## Author
-- **Amit Vasant Rangane**
-- **Master's in Data Science, University of Europe for Applied Sciences**
+The notebook reads [Customer Churn.csv](Customer%20Churn.csv) from the current directory. The precise upstream dataset version was not recorded in the original repo.
 
-## License
-This project is open-source and available under the MIT License.
-
-
+**Author:** Amit Vasant Rangane
