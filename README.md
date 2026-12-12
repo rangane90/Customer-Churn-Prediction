@@ -28,3 +28,6 @@ python -m notebook customer_churn_prediction.ipynb
 The notebook reads [Customer Churn.csv](Customer%20Churn.csv) from the current directory. The precise upstream dataset version was not recorded in the original repo.
 
 **Author:** Amit Vasant Rangane
+
+## License
+This project is open-source and available under the MIT License.
